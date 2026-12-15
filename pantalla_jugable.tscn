@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://day63idad1oln"]
+
+[ext_resource type="Script" uid="uid://c6l300itv73om" path="res://pantalla_jugable.gd" id="1_7s8rc"]
+[ext_resource type="Script" uid="uid://bc3htxx5fkds7" path="res://jugador.gd" id="2"]
+
+[sub_resource type="PhysicsMaterial" id="MaterialSuelo"]
+friction = 0.8
+
+[sub_resource type="RectangleShape2D" id="FSuelo"]
+size = Vector2(1020, 40)
+
+[sub_resource type="PhysicsMaterial" id="MaterialRampa"]
+friction = 0.8
+
+[sub_resource type="RectangleShape2D" id="FMeta"]
+size = Vector2(120, 80)
+
+[sub_resource type="PhysicsMaterial" id="MaterialCaja"]
+friction = 0.8
+bounce = 0.15
+
+[sub_resource type="RectangleShape2D" id="FCaja"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="FSoporte"]
+size = Vector2(26, 18)
+
+[sub_resource type="PhysicsMaterial" id="MaterialPendulo"]
+friction = 0.4
+bounce = 0.3
+
+[sub_resource type="CircleShape2D" id="FPendulo"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="FGolpe"]
+radius = 26.0
+
+[sub_resource type="RectangleShape2D" id="FJugador"]
+size = Vector2(28, 44)
+
+[node name="Pantalla" type="Node2D" unique_id=509189516]
+script = ExtResource("1_7s8rc")
+
+[node name="Suelo" type="StaticBody2D" parent="." unique_id=1693945334]
+position = Vector2(510, 550)
+physics_material_override = SubResource("MaterialSuelo")
+
+[node name="Forma" type="CollisionShape2D" parent="Suelo" unique_id=474346653]
+shape = SubResource("FSuelo")
+
+[node name="Dibujo" type="Polygon2D" parent="Suelo" unique_id=896006254]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-510, -20, 510, -20, 510, 20, -510, 20)
+
+[node name="Rampa" type="StaticBody2D" parent="." unique_id=1198672807]
+physics_material_override = SubResource("MaterialRampa")
+
+[node name="Forma" type="CollisionPolygon2D" parent="Rampa" unique_id=23368289]
+polygon = PackedVector2Array(330, 530, 600, 440, 1020, 440, 1020, 530)
+
+[node name="Dibujo" type="Polygon2D" parent="Rampa" unique_id=1435528329]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(330, 530, 600, 440, 1020, 440, 1020, 530)
+
+[node name="Meta" type="Area2D" parent="." unique_id=905176880]
+position = Vector2(900, 400)
+
+[node name="Forma" type="CollisionShape2D" parent="Meta" unique_id=917051160]
+shape = SubResource("FMeta")
+
+[node name="Dibujo" type="Polygon2D" parent="Meta" unique_id=1872555931]
+color = Color(0.3, 0.9, 0.4, 0.35)
+polygon = PackedVector2Array(-60, -40, 60, -40, 60, 40, -60, 40)
+
+[node name="Caja" type="RigidBody2D" parent="." unique_id=406764039]
+position = Vector2(130, 512)
+collision_mask = 3
+physics_material_override = SubResource("MaterialCaja")
+angular_damp = 8.0
+
+[node name="Forma" type="CollisionShape2D" parent="Caja" unique_id=291850956]
+shape = SubResource("FCaja")
+
+[node name="Dibujo" type="Polygon2D" parent="Caja" unique_id=347890516]
+color = Color(0.96, 0.7, 0.33, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="Soporte" type="StaticBody2D" parent="." unique_id=2063179006]
+position = Vector2(250, 230)
+
+[node name="Forma" type="CollisionShape2D" parent="Soporte" unique_id=577497722]
+shape = SubResource("FSoporte")
+
+[node name="Dibujo" type="Polygon2D" parent="Soporte" unique_id=1037716698]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-13, -9, 13, -9, 13, 9, -13, 9)
+
+[node name="Brazo" type="Line2D" parent="." unique_id=617770630]
+width = 4.0
+default_color = Color(0.64, 0.7, 0.79, 1)
+
+[node name="Pendulo" type="RigidBody2D" parent="." unique_id=191915294]
+position = Vector2(403, 412.3)
+collision_layer = 2
+mass = 3.0
+physics_material_override = SubResource("MaterialPendulo")
+linear_damp_mode = 1
+angular_damp_mode = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Pendulo" unique_id=358445638]
+shape = SubResource("FPendulo")
+
+[node name="Dibujo" type="Polygon2D" parent="Pendulo" unique_id=747545879]
+color = Color(0.83, 0.62, 0.93, 1)
+polygon = PackedVector2Array(22, 0, 21.25, 5.69, 19.05, 11, 15.56, 15.56, 11, 19.05, 5.69, 21.25, 0, 22, -5.69, 21.25, -11, 19.05, -15.56, 15.56, -19.05, 11, -21.25, 5.69, -22, 0, -21.25, -5.69, -19.05, -11, -15.56, -15.56, -11, -19.05, -5.69, -21.25, 0, -22, 5.69, -21.25, 11, -19.05, 15.56, -15.56, 19.05, -11, 21.25, -5.69)
+
+[node name="Golpe" type="Area2D" parent="Pendulo" unique_id=573766652]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Forma" type="CollisionShape2D" parent="Pendulo/Golpe" unique_id=1548744403]
+shape = SubResource("FGolpe")
+
+[node name="Articulacion" type="PinJoint2D" parent="." unique_id=1730596951]
+position = Vector2(250, 230)
+node_a = NodePath("../Soporte")
+node_b = NodePath("../Pendulo")
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=2032949264 groups=["jugador"]]
+position = Vector2(50, 508)
+collision_layer = 4
+script = ExtResource("2")
+
+[node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=1062547678]
+shape = SubResource("FJugador")
+
+[node name="Dibujo" type="Polygon2D" parent="Jugador" unique_id=302248110]
+color = Color(0.39, 0.79, 0.88, 1)
+polygon = PackedVector2Array(-14, -22, 14, -22, 14, 22, -14, 22)
+
+[node name="Interfaz" type="CanvasLayer" parent="." unique_id=1222658976]
+
+[node name="Mensaje" type="Label" parent="Interfaz" unique_id=11508085]
+offset_left = 20.0
+offset_top = 14.0
+theme_override_font_sizes/font_size = 18
+text = "movimiento: flechas
+salto: espacio
+lleva el cubo naranja a la zona verde para ganar"
+
+[connection signal="body_entered" from="Meta" to="." method="_on_meta_body_entered"]
+[connection signal="body_entered" from="Pendulo/Golpe" to="." method="_on_golpe_body_entered"]

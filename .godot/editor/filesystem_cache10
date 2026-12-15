@@ -1,0 +1,8 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1797374736
+banco.gd::GDScript::6689509712149792398::1796205992::0::1::::<>Node2D<><>0<>0<><>::
+banco.tscn::PackedScene::4138330704133918717::1797374388::0::1::::<><><>0<>0<><>::uid://c2kpioibq6igk::::res://banco.gd
+jugador.gd::GDScript::2585061142054094256::1797374548::0::1::::<>CharacterBody2D<><>0<>0<><>::
+pantalla_jugable.gd::GDScript::6973149722439762568::1797374532::0::1::::<>Node2D<><>0<>0<><>::
+pantalla_jugable.tscn::PackedScene::7210739771008097147::1797374549::0::1::::<><><>0<>0<><>::uid://d1dr3deu2f0yd::::res://pantalla_jugable.gd<>uid://be3oucomtog7h::::res://jugador.gd
+README.md::TextFile::-1::1797373113::0::1::::<><><>0<>0<><>::
